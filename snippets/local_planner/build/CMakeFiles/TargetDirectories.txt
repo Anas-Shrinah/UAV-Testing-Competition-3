@@ -1,0 +1,4 @@
+/home/anas/UAV-Testing-Competition/snippets/local_planner/build/CMakeFiles/local_planner_v1.dir
+/home/anas/UAV-Testing-Competition/snippets/local_planner/build/CMakeFiles/planner_module.dir
+/home/anas/UAV-Testing-Competition/snippets/local_planner/build/CMakeFiles/edit_cache.dir
+/home/anas/UAV-Testing-Competition/snippets/local_planner/build/CMakeFiles/rebuild_cache.dir

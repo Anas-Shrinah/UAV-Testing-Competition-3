@@ -1,14 +1,37 @@
-# Developing Your Own Test Generator
 
-You can integrate Aerialist's python package in your own code and directly define and execute UAV test cases with it.
-This can be speccifically useful when you are working on test generation approaches for UAVs. An example of such usage of Aerialist can be found in [Surrealist](https://github.com/skhatiri/Surrealist).
+# Pseudo-Random Test Case Generator with Low-Fidelity Path Simulator 
 
-1. `pip3 install git+https://github.com/skhatiri/Aerialist.git`
-2. We suggest you first experiment with the Docker Agent
-    - Make sure you are able to run test cases inside docker [using your client CLI](https://github.com/skhatiri/Aerialist#using-hosts-cli)
-3. Check [TestCase](testcase.py) class for a simple implementation for defining and executing test cases.
-4. Check [RandomGenerator](random_generator.py) class for a simple test generator that puts an obstacle with random size and position inside a givent case study mission.
-5. Check [CLI](cli.py) for a sample Command Line Interface to invoke your code.
-6. Check [Dockerfile](Dockerfile) for a proper way to dockerize your code.
-7. Develop your own test genrator based on the above samples. You can clone this repository and re-use all classes and case studies.
-8. Feel free to use the [discussion section]((https://github.com/skhatiri/UAV-Testing-Competition/discussions)) or contact the organizers to ask your questions.
+**Authors:**  
+Anas Shrinah (anas.shrinah@bristol.ac.uk), University of Bristol  
+Kerstin Eder (kerstin.eder@bristol.ac.uk), University of Bristol  
+
+---
+
+This test case generator produces test cases for the local planner of the PX4 Avoidance software. Each test case consists of two obstacles whose properties are randomly sampled from predefined ranges. The test case generator then uses our Low-Fidelity Path Simulator to predict the minimum distance between the UAV's estimated path and the obstacles. 
+
+If the calculated minimum distance is acceptable, the test case (i.e., the two obstacles) is sent to **Aerialist** (an unmanned aerial vehicle test bench) for actual simulation. Finally, the test case is saved if Aerialist confirms its usability.
+
+---
+
+### Advantages
+1. **Low-Fidelity Path Simulator**: Saves time by reducing the need for high-fidelity simulations.  
+2. **Effective Pseudo-Random Test Case Sampler**: Ensures valid and interesting test cases are generated.
+
+---
+
+### Usage
+This tool uses the Aerialist standard CLI. To generate test cases, run the following command:
+
+```bash
+python3 cli.py generate case_studies/mission1.yaml 100
+```
+
+For more information, visit:  
+- [Aerialist Repository](https://github.com/skhatiri/Aerialist)  
+- [UAV Testing Competition Snippets](https://github.com/skhatiri/UAV-Testing-Competition/tree/master/snippets)
+
+---
+
+## Test Case Example  
+
+![Test Case Example](results/01-12-19-48-10-R4 "Test Case Example")  
